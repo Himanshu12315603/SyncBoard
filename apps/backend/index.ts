@@ -1,25 +1,22 @@
+import { prisma } from "db/client";
 import express from "express";
-import { prisma } from "./db";
+
 
 const app = express();
 
-app.use(express.json());
 
-app.post("/signup", async (req, res) => {
-    const {username, password} = req.body;
+app.post("/signup", (req, res) => {
 
-    await prisma.user.create({
-        data: {
-            username,
-            password,
-        }
-    })
-
-    res.json({
-        message: "User created successfully",
-    })
-})
-
-app.listen(3000, () => {
-    console.log("Server is running on port 3000");
 });
+
+app.post("/signin", (req, res) => {
+
+});
+
+app.post("/board", (req, res) => {
+
+});
+
+app.post("/organisation", (req, res) => {});
+
+
